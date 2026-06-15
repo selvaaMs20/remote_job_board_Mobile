@@ -8,12 +8,16 @@ import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
 import '../../features/auth/domain/usecases/register_usecase.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/job_post/data/datasources/job_post_remote_datasource.dart';
+import '../../features/job_post/data/repositories/job_post_repository_impl.dart';
+import '../../features/job_post/domain/repositories/job_post_repository.dart';
+import '../../features/job_post/domain/usecases/get_job_posts_usecase.dart';
+import '../../features/job_post/presentation/bloc/job_feed_bloc.dart';
 import '../network/dio_client.dart';
 
 final sl = GetIt.instance;
 
 Future<void> initDependencies() async {
-  // External
   final sharedPreferences = await SharedPreferences.getInstance();
   sl.registerLazySingleton(() => sharedPreferences);
 
@@ -23,19 +27,24 @@ Future<void> initDependencies() async {
   // Auth
   sl.registerLazySingleton<AuthRemoteDataSource>(
       () => AuthRemoteDataSourceImpl(sl()));
-
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
         remoteDataSource: sl(),
         sharedPreferences: sl(),
       ));
-
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => RegisterUseCase(sl()));
   sl.registerLazySingleton(() => LogoutUseCase(sl()));
-
   sl.registerFactory(() => AuthBloc(
         loginUseCase: sl(),
         registerUseCase: sl(),
         logoutUseCase: sl(),
       ));
+
+  // Job Posts
+  sl.registerLazySingleton<JobPostRemoteDataSource>(
+      () => JobPostRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<JobPostRepository>(
+      () => JobPostRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => GetJobPostsUseCase(sl()));
+  sl.registerFactory(() => JobFeedBloc(getJobPostsUseCase: sl()));
 }
