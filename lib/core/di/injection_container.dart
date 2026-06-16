@@ -14,6 +14,12 @@ import '../../features/job_post/domain/repositories/job_post_repository.dart';
 import '../../features/job_post/domain/usecases/get_job_posts_usecase.dart';
 import '../../features/job_post/presentation/bloc/job_feed_bloc.dart';
 import '../network/dio_client.dart';
+import '../../features/application/data/datasources/application_remote_datasource.dart';
+import '../../features/application/data/repositories/application_repository_impl.dart';
+import '../../features/application/domain/repositories/application_repository.dart';
+import '../../features/application/domain/usecases/get_my_applications_usecase.dart';
+import '../../features/application/domain/usecases/submit_application_usecase.dart';
+import '../../features/application/presentation/bloc/application_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -47,4 +53,15 @@ Future<void> initDependencies() async {
       () => JobPostRepositoryImpl(sl()));
   sl.registerLazySingleton(() => GetJobPostsUseCase(sl()));
   sl.registerFactory(() => JobFeedBloc(getJobPostsUseCase: sl()));
+
+  sl.registerLazySingleton<ApplicationRemoteDataSource>(
+      () => ApplicationRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ApplicationRepository>(
+      () => ApplicationRepositoryImpl(sl()));
+  sl.registerLazySingleton(() => SubmitApplicationUseCase(sl()));
+  sl.registerLazySingleton(() => GetMyApplicationsUseCase(sl()));
+  sl.registerFactory(() => ApplicationBloc(
+        submitApplicationUseCase: sl(),
+        getMyApplicationsUseCase: sl(),
+      ));
 }

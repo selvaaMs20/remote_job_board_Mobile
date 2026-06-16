@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:remote_job_board/features/job_post/domain/entities/job_post_entity.dart';
 import 'package:remote_job_board/features/job_post/presentation/pages/job_feed_shimmer.dart';
 import 'package:remote_job_board/features/job_post/presentation/pages/job_filter_sheet.dart';
 import '../../../../core/di/injection_container.dart';
@@ -79,8 +80,9 @@ class _JobFeedViewState extends State<_JobFeedView> {
           backgroundColor: AppTheme.surface,
           actions: [
             IconButton(
-              icon: const Icon(Icons.logout_outlined),
-              onPressed: () => context.read<AuthBloc>().add(LogoutRequested()),
+              icon: const Icon(Icons.assignment_outlined),
+              tooltip: 'My Applications',
+              onPressed: () => context.push('/my-applications'),
             ),
           ],
         ),
@@ -116,22 +118,10 @@ class _JobFeedViewState extends State<_JobFeedView> {
                     color: AppTheme.primary,
                     onRefresh: () async =>
                         context.read<JobFeedBloc>().add(JobFeedRefreshed()),
-                    child: ListView.builder(
-                      controller: _scrollController,
-                      padding: const EdgeInsets.all(16),
-                      itemCount: state.jobs.length +
-                          (state.status == JobFeedStatus.loadingMore ? 1 : 0),
-                      itemBuilder: (context, index) {
-                        if (index == state.jobs.length) {
-                          return const Padding(
-                            padding: EdgeInsets.all(16),
-                            child: Center(
-                              child: CircularProgressIndicator(),
-                            ),
-                          );
-                        }
-                        return JobCard(job: state.jobs[index]);
-                      },
+                    child: _AnimatedJobList(
+                      jobs: state.jobs,
+                      isLoadingMore: state.status == JobFeedStatus.loadingMore,
+                      scrollController: _scrollController,
                     ),
                   );
                 },
@@ -356,6 +346,89 @@ class _EmptyView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _AnimatedJobList extends StatefulWidget {
+  final List<JobPostEntity> jobs;
+  final bool isLoadingMore;
+  final ScrollController scrollController;
+
+  const _AnimatedJobList({
+    required this.jobs,
+    required this.isLoadingMore,
+    required this.scrollController,
+  });
+
+  @override
+  State<_AnimatedJobList> createState() => _AnimatedJobListState();
+}
+
+class _AnimatedJobListState extends State<_AnimatedJobList>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    )..forward();
+  }
+
+  @override
+  void didUpdateWidget(_AnimatedJobList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Re-animate when new page loads
+    if (widget.jobs.length != oldWidget.jobs.length) {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      controller: widget.scrollController,
+      padding: const EdgeInsets.all(16),
+      itemCount: widget.jobs.length + (widget.isLoadingMore ? 1 : 0),
+      itemBuilder: (context, index) {
+        if (index == widget.jobs.length) {
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        // Staggered animation — each card slides in with delay
+        final delay = (index % 10) * 0.06;
+        final animation = CurvedAnimation(
+          parent: _controller,
+          curve: Interval(
+            delay.clamp(0.0, 0.8),
+            (delay + 0.4).clamp(0.0, 1.0),
+            curve: Curves.easeOutCubic,
+          ),
+        );
+
+        return FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.1),
+              end: Offset.zero,
+            ).animate(animation),
+            child: JobCard(job: widget.jobs[index]),
+          ),
+        );
+      },
     );
   }
 }
