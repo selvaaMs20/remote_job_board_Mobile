@@ -122,7 +122,13 @@ class _LoginViewState extends State<_LoginView>
       backgroundColor: AppTheme.background,
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is AuthAuthenticated) context.go('/jobs');
+          if (state is AuthAuthenticated) {
+            if (state.auth.role == 'Recruiter') {
+              context.go('/home/recruiter');
+            } else {
+              context.go('/home/seeker');
+            }
+          }
           if (state is AuthError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -198,10 +204,9 @@ class _LoginViewState extends State<_LoginView>
                       position: _titleSlide,
                       child: Text(
                         'Sign in to find your next remote job',
-                        style:
-                            Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                  color: AppTheme.textSecondary,
-                                ),
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: AppTheme.textSecondary,
+                            ),
                       ),
                     ),
                   ),
@@ -224,8 +229,7 @@ class _LoginViewState extends State<_LoginView>
                           if (value == null || value.isEmpty) {
                             return 'Email is required';
                           }
-                          if (!RegExp(
-                                  r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
                               .hasMatch(value)) {
                             return 'Enter a valid email';
                           }
@@ -254,8 +258,8 @@ class _LoginViewState extends State<_LoginView>
                                   ? Icons.visibility_outlined
                                   : Icons.visibility_off_outlined,
                             ),
-                            onPressed: () => setState(() =>
-                                _obscurePassword = !_obscurePassword),
+                            onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword),
                           ),
                         ),
                         validator: (value) {
@@ -283,16 +287,13 @@ class _LoginViewState extends State<_LoginView>
                               onPressed: state is AuthLoading
                                   ? null
                                   : () {
-                                      if (_formKey.currentState!
-                                          .validate()) {
+                                      if (_formKey.currentState!.validate()) {
                                         context.read<AuthBloc>().add(
                                               LoginRequested(
-                                                email: _emailController
-                                                    .text
+                                                email: _emailController.text
                                                     .trim(),
                                                 password:
-                                                    _passwordController
-                                                        .text,
+                                                    _passwordController.text,
                                               ),
                                             );
                                       }
@@ -324,8 +325,7 @@ class _LoginViewState extends State<_LoginView>
                       children: [
                         Text(
                           "Don't have an account? ",
-                          style:
-                              TextStyle(color: AppTheme.textSecondary),
+                          style: TextStyle(color: AppTheme.textSecondary),
                         ),
                         GestureDetector(
                           onTap: () => context.push('/register'),

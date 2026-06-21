@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:remote_job_board/core/utils/role_helper.dart';
 import 'package:remote_job_board/features/application/presentation/widgets/apply_bottom_sheet.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/job_post_entity.dart';
@@ -18,6 +19,7 @@ class _JobDetailPageState extends State<JobDetailPage>
   late AnimationController _controller;
   late Animation<double> _fadeAnim;
   late Animation<Offset> _slideAnim;
+  bool _isJobSeeker = false;
 
   @override
   void initState() {
@@ -41,6 +43,12 @@ class _JobDetailPageState extends State<JobDetailPage>
     ));
 
     _controller.forward();
+    _checkRole();
+  }
+
+  Future<void> _checkRole() async {
+    final isSeeker = await RoleHelper.isJobSeeker();
+    if (mounted) setState(() => _isJobSeeker = isSeeker);
   }
 
   @override
@@ -203,60 +211,63 @@ class _JobDetailPageState extends State<JobDetailPage>
         ],
       ),
 
-      // Animated bottom apply button
-      bottomNavigationBar: FadeTransition(
-        opacity: _fadeAnim,
-        child: SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, 1),
-            end: Offset.zero,
-          ).animate(_fadeAnim),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-            decoration: BoxDecoration(
-              color: AppTheme.surface,
-              border: Border(
-                top: BorderSide(color: AppTheme.border),
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      // In build() — update bottomNavigationBar:
+      bottomNavigationBar: _isJobSeeker
+          ? FadeTransition(
+              opacity: _fadeAnim,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 1),
+                  end: Offset.zero,
+                ).animate(_fadeAnim),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    border: Border(
+                      top: BorderSide(color: AppTheme.border),
+                    ),
+                  ),
+                  child: Row(
                     children: [
-                      if (widget.job.salaryMin != null)
-                        Text(
-                          '${widget.job.currency} ${NumberFormat.compact().format(widget.job.salaryMin)}+',
-                          style: const TextStyle(
-                            color: AppTheme.success,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 16,
-                          ),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (widget.job.salaryMin != null)
+                              Text(
+                                '${widget.job.currency} ${NumberFormat.compact().format(widget.job.salaryMin)}+',
+                                style: const TextStyle(
+                                  color: AppTheme.success,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 16,
+                                ),
+                              ),
+                            Text(
+                              widget.job.workMode,
+                              style: const TextStyle(
+                                color: AppTheme.textSecondary,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                         ),
-                      Text(
-                        widget.job.workMode,
-                        style: const TextStyle(
-                          color: AppTheme.textSecondary,
-                          fontSize: 12,
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: _PulseApplyButton(
+                          jobId: widget.job.id,
+                          jobTitle: widget.job.title,
+                          companyName: widget.job.companyName,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _PulseApplyButton(
-                      jobId: widget.job.id,
-                      jobTitle: widget.job.title,
-                      companyName: widget.job.companyName),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+              ),
+            )
+          : null,
     );
   }
 }

@@ -7,7 +7,6 @@ import 'package:remote_job_board/features/job_post/presentation/pages/job_filter
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
-import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../bloc/job_feed_bloc.dart';
 import '../bloc/job_feed_event.dart';
@@ -19,13 +18,8 @@ class JobFeedPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => sl<AuthBloc>()),
-        BlocProvider(
-          create: (_) => sl<JobFeedBloc>()..add(JobFeedStarted()),
-        ),
-      ],
+    return BlocProvider(
+      create: (_) => sl<JobFeedBloc>()..add(JobFeedStarted()),
       child: const _JobFeedView(),
     );
   }
@@ -78,13 +72,6 @@ class _JobFeedViewState extends State<_JobFeedView> {
             style: TextStyle(fontWeight: FontWeight.w700),
           ),
           backgroundColor: AppTheme.surface,
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.assignment_outlined),
-              tooltip: 'My Applications',
-              onPressed: () => context.push('/my-applications'),
-            ),
-          ],
         ),
         body: Column(
           children: [

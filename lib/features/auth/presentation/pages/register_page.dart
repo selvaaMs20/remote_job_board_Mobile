@@ -54,7 +54,11 @@ class _RegisterViewState extends State<_RegisterView> {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthAuthenticated) {
-            context.go('/jobs');
+            if (state.auth.role == 'Recruiter') {
+              context.go('/home/recruiter');
+            } else {
+              context.go('/home/seeker');
+            }
           }
           if (state is AuthError) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -248,9 +252,8 @@ class _RoleCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: isSelected
-              ? AppTheme.primary.withOpacity(0.1)
-              : AppTheme.surface,
+          color:
+              isSelected ? AppTheme.primary.withOpacity(0.1) : AppTheme.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: isSelected ? AppTheme.primary : AppTheme.border,
@@ -269,8 +272,7 @@ class _RoleCard extends StatelessWidget {
               label,
               style: TextStyle(
                 color: isSelected ? AppTheme.primary : AppTheme.textSecondary,
-                fontWeight:
-                    isSelected ? FontWeight.w600 : FontWeight.w400,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
               ),
             ),
           ],

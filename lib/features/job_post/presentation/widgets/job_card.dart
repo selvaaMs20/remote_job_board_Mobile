@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:remote_job_board/core/utils/role_helper.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/job_post_entity.dart';
 
@@ -16,6 +17,7 @@ class JobCard extends StatefulWidget {
 class _JobCardState extends State<JobCard> with SingleTickerProviderStateMixin {
   late AnimationController _scaleController;
   late Animation<double> _scaleAnim;
+  bool _isJobSeeker = false;
 
   @override
   void initState() {
@@ -28,6 +30,12 @@ class _JobCardState extends State<JobCard> with SingleTickerProviderStateMixin {
       value: 1.0,
     );
     _scaleAnim = _scaleController;
+    _checkRole();
+  }
+
+  Future<void> _checkRole() async {
+    final isSeeker = await RoleHelper.isJobSeeker();
+    if (mounted) setState(() => _isJobSeeker = isSeeker);
   }
 
   @override
@@ -175,7 +183,11 @@ class _JobCardState extends State<JobCard> with SingleTickerProviderStateMixin {
                         ),
                       ),
                       const Spacer(),
-                      _AnimatedApplyButton(jobId: widget.job.id),
+                      // Only show Apply button for job seekers
+                      if (_isJobSeeker)
+                        _AnimatedApplyButton(jobId: widget.job.id)
+                      else
+                        _ViewDetailsButton(jobId: widget.job.id),
                     ],
                   ),
                 ],
@@ -192,6 +204,36 @@ class _JobCardState extends State<JobCard> with SingleTickerProviderStateMixin {
     if (diff.inDays > 0) return '${diff.inDays}d ago';
     if (diff.inHours > 0) return '${diff.inHours}h ago';
     return '${diff.inMinutes}m ago';
+  }
+}
+
+class _ViewDetailsButton extends StatelessWidget {
+  final String jobId;
+
+  const _ViewDetailsButton({required this.jobId});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () =>
+          context.push('/jobs/$jobId', extra: null), // pass job via parent
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppTheme.background,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: AppTheme.border),
+        ),
+        child: const Text(
+          'View',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: AppTheme.textSecondary,
+          ),
+        ),
+      ),
+    );
   }
 }
 
