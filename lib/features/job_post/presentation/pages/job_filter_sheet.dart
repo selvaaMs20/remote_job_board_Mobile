@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/job_feed_bloc.dart';
 import '../bloc/job_feed_event.dart';
-import '../bloc/job_feed_state.dart';
 
 class JobFilterSheet extends StatefulWidget {
   const JobFilterSheet({super.key});

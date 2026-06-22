@@ -15,4 +15,8 @@ class ApiConstants {
   // Applications
   static const String applications = '/application';
   static const String myApplications = '/application/my';
+
+  //Profile
+  static const String profile = '/profile';
+  static const String skills = '/skills';
 }

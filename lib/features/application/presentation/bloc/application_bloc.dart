@@ -62,7 +62,9 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
   Future<void> _onLoadMore(
       MyApplicationsLoadMore event, Emitter<ApplicationState> emit) async {
     if (!state.hasMore ||
-        state.status == ApplicationStatus.loadingMore) return;
+        state.status == ApplicationStatus.loadingMore) {
+      return;
+    }
 
     emit(state.copyWith(status: ApplicationStatus.loadingMore));
 

@@ -20,6 +20,10 @@ import '../../features/application/domain/repositories/application_repository.da
 import '../../features/application/domain/usecases/get_my_applications_usecase.dart';
 import '../../features/application/domain/usecases/submit_application_usecase.dart';
 import '../../features/application/presentation/bloc/application_bloc.dart';
+import '../../features/profile/data/datasources/profile_remote_datasource.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/presentation/bloc/profile_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -64,4 +68,10 @@ Future<void> initDependencies() async {
         submitApplicationUseCase: sl(),
         getMyApplicationsUseCase: sl(),
       ));
+
+  sl.registerLazySingleton<ProfileRemoteDataSource>(
+      () => ProfileRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ProfileRepository>(
+      () => ProfileRepositoryImpl(sl()));
+  sl.registerFactory(() => ProfileBloc(repository: sl()));
 }
