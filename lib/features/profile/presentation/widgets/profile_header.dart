@@ -25,7 +25,7 @@ class ProfileHeader extends StatelessWidget {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withOpacity(0.1),
+                  color: AppTheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -123,8 +123,8 @@ class _OpenToWorkBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       decoration: BoxDecoration(
         color: isOpen
-            ? AppTheme.success.withOpacity(0.1)
-            : AppTheme.textSecondary.withOpacity(0.1),
+            ? AppTheme.success.withValues(alpha: 0.1)
+            : AppTheme.textSecondary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isOpen ? AppTheme.success : AppTheme.textSecondary,

@@ -231,7 +231,8 @@ class _ActiveFiltersRow extends StatelessWidget {
                       .map((f) => Chip(
                             label:
                                 Text(f, style: const TextStyle(fontSize: 12)),
-                            backgroundColor: AppTheme.primary.withOpacity(0.1),
+                            backgroundColor:
+                                AppTheme.primary.withValues(alpha: 0.1),
                             labelStyle:
                                 const TextStyle(color: AppTheme.primary),
                             deleteIconColor: AppTheme.primary,

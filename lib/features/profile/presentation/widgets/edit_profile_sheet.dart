@@ -242,7 +242,7 @@ class _EditProfileSheetState extends State<EditProfileSheet> {
                           ),
                           Switch(
                             value: _openToWork,
-                            activeColor: AppTheme.primary,
+                            activeThumbColor: AppTheme.primary,
                             onChanged: (v) => setState(() => _openToWork = v),
                           ),
                         ],

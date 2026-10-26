@@ -194,7 +194,7 @@ class ApplicationCard extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withOpacity(0.1),
+                    color: AppTheme.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
@@ -302,7 +302,7 @@ class _StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -336,7 +336,7 @@ class _EmptyApplicationsView extends StatelessWidget {
             Icon(
               Icons.work_outline,
               size: 80,
-              color: AppTheme.textSecondary.withOpacity(0.4),
+              color: AppTheme.textSecondary.withValues(alpha: 0.4),
             ),
             const SizedBox(height: 16),
             const Text(

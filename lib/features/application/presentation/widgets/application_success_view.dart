@@ -80,7 +80,7 @@ class _ApplicationSuccessViewState extends State<ApplicationSuccessView>
               width: 100,
               height: 100,
               decoration: BoxDecoration(
-                color: AppTheme.success.withOpacity(0.1),
+                color: AppTheme.success.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: AnimatedBuilder(
