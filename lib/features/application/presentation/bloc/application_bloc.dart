@@ -22,8 +22,8 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
       ApplicationSubmitted event, Emitter<ApplicationState> emit) async {
     emit(state.copyWith(status: ApplicationStatus.submitting));
 
-    final result = await submitApplicationUseCase(
-        event.jobPostId, event.coverLetter);
+    final result =
+        await submitApplicationUseCase(event.jobPostId, event.coverLetter);
 
     result.fold(
       (failure) => emit(state.copyWith(
@@ -41,8 +41,7 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
       MyApplicationsStarted event, Emitter<ApplicationState> emit) async {
     emit(state.copyWith(status: ApplicationStatus.loadingMyApps));
 
-    final result =
-        await getMyApplicationsUseCase(1, _pageSize);
+    final result = await getMyApplicationsUseCase(1, _pageSize);
 
     result.fold(
       (failure) => emit(state.copyWith(
@@ -61,15 +60,14 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
 
   Future<void> _onLoadMore(
       MyApplicationsLoadMore event, Emitter<ApplicationState> emit) async {
-    if (!state.hasMore ||
-        state.status == ApplicationStatus.loadingMore) {
+    if (!state.hasMore || state.status == ApplicationStatus.loadingMore) {
       return;
     }
 
     emit(state.copyWith(status: ApplicationStatus.loadingMore));
 
-    final result = await getMyApplicationsUseCase(
-        state.currentPage + 1, _pageSize);
+    final result =
+        await getMyApplicationsUseCase(state.currentPage + 1, _pageSize);
 
     result.fold(
       (failure) => emit(state.copyWith(

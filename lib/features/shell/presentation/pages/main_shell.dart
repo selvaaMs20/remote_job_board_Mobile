@@ -255,7 +255,8 @@ class _NavTabItemState extends State<_NavTabItem>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha:0.1 * _controller.value),
+                  color: AppTheme.primary
+                      .withValues(alpha: 0.1 * _controller.value),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: ScaleTransition(

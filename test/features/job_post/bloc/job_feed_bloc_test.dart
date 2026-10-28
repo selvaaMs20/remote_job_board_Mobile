@@ -87,8 +87,7 @@ void main() {
     mockUseCase = MockGetJobPostsUseCase();
   });
 
-  JobFeedBloc buildBloc() =>
-      JobFeedBloc(getJobPostsUseCase: mockUseCase);
+  JobFeedBloc buildBloc() => JobFeedBloc(getJobPostsUseCase: mockUseCase);
 
   // -------------------------------------------------------------------------
   // Group: JobFeedStarted
@@ -117,8 +116,8 @@ void main() {
     blocTest<JobFeedBloc, JobFeedState>(
       'emits loading then failure when fetch fails',
       setUp: () {
-        when(() => mockUseCase(any())).thenAnswer(
-            (_) async => const Left(ServerFailure('Server error')));
+        when(() => mockUseCase(any()))
+            .thenAnswer((_) async => const Left(ServerFailure('Server error')));
       },
       build: buildBloc,
       act: (bloc) => bloc.add(JobFeedStarted()),

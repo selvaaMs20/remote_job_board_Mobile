@@ -174,8 +174,7 @@ void main() {
       await pumpLoginPage(tester);
 
       // Concept: enterText types into the first TextFormField
-      await tester.enterText(
-          find.byType(TextFormField).first, 'not-an-email');
+      await tester.enterText(find.byType(TextFormField).first, 'not-an-email');
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
 
@@ -216,7 +215,8 @@ void main() {
           )).called(1);
     });
 
-    testWidgets('shows loading indicator when AuthLoading state', (tester) async {
+    testWidgets('shows loading indicator when AuthLoading state',
+        (tester) async {
       // Concept: whenListen simulates the bloc emitting a new state stream
       whenListen(
         mockBloc,

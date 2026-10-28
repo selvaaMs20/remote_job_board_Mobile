@@ -109,8 +109,7 @@ void main() {
     });
 
     testWidgets('does NOT display location when null', (tester) async {
-      await tester.pumpWidget(
-          buildJobCard(makeJob(companyLocation: null)));
+      await tester.pumpWidget(buildJobCard(makeJob(companyLocation: null)));
       await tester.pumpAndSettle();
 
       expect(find.text('San Francisco, CA'), findsNothing);
@@ -150,9 +149,10 @@ void main() {
       expect(find.textContaining('120K'), findsOneWidget);
     });
 
-    testWidgets('shows "From" text when only salaryMin provided', (tester) async {
-      await tester.pumpWidget(
-          buildJobCard(makeJob(salaryMin: 50000, salaryMax: null)));
+    testWidgets('shows "From" text when only salaryMin provided',
+        (tester) async {
+      await tester
+          .pumpWidget(buildJobCard(makeJob(salaryMin: 50000, salaryMax: null)));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('From'), findsOneWidget);
@@ -168,8 +168,8 @@ void main() {
     });
 
     testWidgets('salary section is hidden when no salary data', (tester) async {
-      await tester.pumpWidget(
-          buildJobCard(makeJob(salaryMin: null, salaryMax: null)));
+      await tester
+          .pumpWidget(buildJobCard(makeJob(salaryMin: null, salaryMax: null)));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('USD'), findsNothing);
@@ -207,8 +207,7 @@ void main() {
 
   group('JobCard — company initial avatar', () {
     testWidgets('shows first letter of company name in avatar', (tester) async {
-      await tester.pumpWidget(
-          buildJobCard(makeJob(companyName: 'Acme Corp')));
+      await tester.pumpWidget(buildJobCard(makeJob(companyName: 'Acme Corp')));
       await tester.pumpAndSettle();
 
       // The avatar shows the first character 'A' in uppercase
@@ -226,4 +225,3 @@ void main() {
     });
   });
 }
-

@@ -107,9 +107,8 @@ void main() {
     blocTest<AuthBloc, AuthState>(
       'emits [AuthLoading, AuthError] when login fails',
       setUp: () {
-        when(() => mockLoginUseCase(any(), any()))
-            .thenAnswer((_) async =>
-                const Left(ServerFailure('Invalid credentials')));
+        when(() => mockLoginUseCase(any(), any())).thenAnswer(
+            (_) async => const Left(ServerFailure('Invalid credentials')));
       },
       build: buildBloc,
       act: (bloc) => bloc.add(
@@ -117,16 +116,16 @@ void main() {
       ),
       expect: () => [
         isA<AuthLoading>(),
-        isA<AuthError>().having(
-            (s) => s.message, 'error message', 'Invalid credentials'),
+        isA<AuthError>()
+            .having((s) => s.message, 'error message', 'Invalid credentials'),
       ],
     );
 
     blocTest<AuthBloc, AuthState>(
       'emits [AuthLoading, AuthError] on network failure',
       setUp: () {
-        when(() => mockLoginUseCase(any(), any())).thenAnswer((_) async =>
-            const Left(NetworkFailure('No internet connection')));
+        when(() => mockLoginUseCase(any(), any())).thenAnswer(
+            (_) async => const Left(NetworkFailure('No internet connection')));
       },
       build: buildBloc,
       act: (bloc) => bloc.add(
@@ -168,8 +167,8 @@ void main() {
     blocTest<AuthBloc, AuthState>(
       'emits [AuthLoading, AuthError] when email is already taken',
       setUp: () {
-        when(() => mockRegisterUseCase(any(), any(), any(), any()))
-            .thenAnswer((_) async =>
+        when(() => mockRegisterUseCase(any(), any(), any(), any())).thenAnswer(
+            (_) async =>
                 const Left(ConflictFailure('Email already registered')));
       },
       build: buildBloc,
@@ -197,8 +196,8 @@ void main() {
       'emits [AuthUnauthenticated] after logout',
       // Concept: void stub — logoutUseCase returns nothing meaningful.
       setUp: () {
-      when(() => mockLogoutUseCase())
-          .thenAnswer((_) async => const Right<Failure, bool>(true));
+        when(() => mockLogoutUseCase())
+            .thenAnswer((_) async => const Right<Failure, bool>(true));
       },
       build: buildBloc,
       act: (bloc) => bloc.add(LogoutRequested()),
