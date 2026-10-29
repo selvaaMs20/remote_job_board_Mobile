@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "857815595410",
+    "project_id": "remote-job-board-4ce96",
+    "storage_bucket": "remote-job-board-4ce96.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:857815595410:android:3875f2213c4360d898a94b",
+        "android_client_info": {
+          "package_name": "com.yourname.remote_job_board"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDseNEX8nwFxvNbzlizqrK57hBDPTKZYu0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
