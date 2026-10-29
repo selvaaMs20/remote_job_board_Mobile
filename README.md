@@ -1,5 +1,9 @@
 # remote_job_board
 
+# Remote Job Board Mobile
+
+![CI](https://github.com/selvaaMs20/remote_job_board_Mobile/actions/workflows/ci.yml/badge.svg)
+
 A new Flutter project.
 
 ## Getting Started
