@@ -3,6 +3,9 @@
 # Remote Job Board Mobile
 
 ![CI](https://github.com/selvaaMs20/remote_job_board_Mobile/actions/workflows/ci.yml/badge.svg)
+![Build APK](https://github.com/selvaaMs20/remote_job_board_Mobile/actions/workflows/build.yml/badge.svg)
+## Download
+Get the latest APK from the [Releases page](https://github.com/selvaaMs20/remote_job_board_Mobile/releases).
 
 A new Flutter project.
 
