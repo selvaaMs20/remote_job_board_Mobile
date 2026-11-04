@@ -12,7 +12,11 @@ Get the latest APK from the [Releases page](https://github.com/selvaaMs20/remote
 > Note: The APK is for testing and demo use. Android may ask you to allow "Install unknown apps".
 
 ## Screenshots
+## Screenshots
 
+![Login screen](docs/screenshots/img2.jpeg)
+![Sign up screen](docs/screenshots/img1.jpeg)
+![Crashlytics dashboard screen](docs/screenshots/crash_das.jpeg)
 [Add 3 to 4 screenshots here]
 
 ## Tech Stack
