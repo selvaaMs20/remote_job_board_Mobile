@@ -25,6 +25,8 @@ Get the latest APK from the [Releases page](https://github.com/selvaaMs20/remote
 | Backend | .NET Core Web API, CQRS with MediatR, EF Core, JWT authentication |
 | Local storage | SQLite, SharedPreferences |
 | CI/CD | GitHub Actions, Firebase App Distribution, GitHub Releases |
+| Analytics - Events tracked (job_viewed, job_applied, search) | 
+| Crashlytics monitors fatal and non-fatal errors |
 
 The backend repository is here: [add your backend repo link]
 

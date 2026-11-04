@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/models/paged_result.dart';
@@ -57,6 +58,8 @@ class JobPostRemoteDataSourceImpl implements JobPostRemoteDataSource {
         (json) => JobPostModel.fromJson(json),
       );
     } on DioException catch (e) {
+      FirebaseCrashlytics.instance
+          .recordError(e, e.stackTrace, reason: 'fetchJobs failed');
       throw ServerException(
         e.response?.data?['message'] ?? 'Failed to fetch jobs',
         statusCode: e.response?.statusCode,

@@ -3,8 +3,10 @@ import '../../domain/usecases/get_my_applications_usecase.dart';
 import '../../domain/usecases/submit_application_usecase.dart';
 import 'application_event.dart';
 import 'application_state.dart';
+import 'package:remote_job_board/core/analytics/analytics_service.dart';
 
 class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
+  final AnalyticsService analytics;
   final SubmitApplicationUseCase submitApplicationUseCase;
   final GetMyApplicationsUseCase getMyApplicationsUseCase;
   static const int _pageSize = 10;
@@ -12,6 +14,7 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
   ApplicationBloc({
     required this.submitApplicationUseCase,
     required this.getMyApplicationsUseCase,
+    required this.analytics,
   }) : super(const ApplicationState()) {
     on<ApplicationSubmitted>(_onSubmitted);
     on<MyApplicationsStarted>(_onMyApplicationsStarted);
@@ -26,14 +29,21 @@ class ApplicationBloc extends Bloc<ApplicationEvent, ApplicationState> {
         await submitApplicationUseCase(event.jobPostId, event.coverLetter);
 
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: ApplicationStatus.submitFailure,
-        errorMessage: failure.message,
-      )),
-      (application) => emit(state.copyWith(
-        status: ApplicationStatus.submitSuccess,
-        submittedApplication: application,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: ApplicationStatus.submitFailure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (application) {
+        analytics.logJobApplied(event.jobPostId);
+        emit(
+          state.copyWith(
+            status: ApplicationStatus.submitSuccess,
+            submittedApplication: application,
+          ),
+        );
+      },
     );
   }
 

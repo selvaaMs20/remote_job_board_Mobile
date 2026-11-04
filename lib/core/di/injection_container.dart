@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:get_it/get_it.dart';
+import 'package:remote_job_board/core/analytics/analytics_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
@@ -65,6 +67,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => SubmitApplicationUseCase(sl()));
   sl.registerLazySingleton(() => GetMyApplicationsUseCase(sl()));
   sl.registerFactory(() => ApplicationBloc(
+        analytics: sl(),
         submitApplicationUseCase: sl(),
         getMyApplicationsUseCase: sl(),
       ));
@@ -74,4 +77,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(sl()));
   sl.registerFactory(() => ProfileBloc(repository: sl()));
+  sl.registerLazySingleton<AnalyticsService>(
+    () => FirebaseAnalyticsService(FirebaseAnalytics.instance),
+  );
 }

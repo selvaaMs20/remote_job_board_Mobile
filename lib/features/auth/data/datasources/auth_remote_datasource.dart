@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../models/auth_model.dart';
@@ -23,6 +24,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
       return AuthModel.fromJson(response.data);
     } on DioException catch (e) {
+      FirebaseCrashlytics.instance
+          .recordError(e, e.stackTrace, reason: 'login failed');
+
       throw ServerException(
         e.response?.data?['message'] ?? 'Login failed',
         statusCode: e.response?.statusCode,
