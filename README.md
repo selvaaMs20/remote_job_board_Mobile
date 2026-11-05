@@ -14,10 +14,14 @@ Get the latest APK from the [Releases page](https://github.com/selvaaMs20/remote
 ## Screenshots
 ## Screenshots
 
-![Login screen](docs/screenshots/img2.jpeg)
-![Sign up screen](docs/screenshots/img1.jpeg)
-![Crashlytics dashboard screen](docs/screenshots/crash_das.jpeg)
-[Add 3 to 4 screenshots here]
+<div style="display: flex; gap: 10px; justify-content: space-between;">
+  <img src="docs/screenshots/img2.jpeg" alt="Login screen" style="width: 32%;">
+  <img src="docs/screenshots/img1.jpeg" alt="Sign up screen" style="width: 32%;">
+</div>
+<img src="docs/screenshots/crash_das.jpeg" alt="Crashlytics dashboard screen" width="550">
+
+
+
 
 ## Tech Stack
 
