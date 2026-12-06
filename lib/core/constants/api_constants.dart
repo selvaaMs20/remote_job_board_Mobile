@@ -1,7 +1,5 @@
 class ApiConstants {
-  static const String baseUrl = 'https://localhost:7247/api';
-  //'https://remotejobportal-api-dafafcaaatcjdagx.centralindia-01.azurewebsites.net/api';
-
+  static const String baseUrl = 'https://remotejobportalwebapi.runasp.net/api';
   // Auth
   static const String register = '/auth/register';
   static const String login = '/auth/login';
